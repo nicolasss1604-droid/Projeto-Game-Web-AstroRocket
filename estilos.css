@@ -1,0 +1,220 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: black;
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+}
+
+#jogo {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0b1530 url("imagens/fundo.png") center / cover no-repeat;
+}
+
+/* ===== Estrelas em movimento (parallax) ===== */
+#estrelas {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90px 120px, #cfe3ff, transparent),
+    radial-gradient(2px 2px at 160px 70px, #fff, transparent),
+    radial-gradient(1px 1px at 230px 180px, #ffe9b0, transparent),
+    radial-gradient(1.5px 1.5px at 60px 210px, #fff, transparent);
+  background-size: 260px 240px;
+  opacity: 0.8;
+  animation: estrelas 40s linear infinite;
+}
+@keyframes estrelas {
+  to { background-position: -2600px 0; }
+}
+
+.nuvem {
+  position: absolute;
+  top: 60px;
+  width: 100vw;
+  height: 300px;
+  object-fit: contain;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ===== Canos ===== */
+.cano {
+  position: absolute;
+  width: 120px;   /* o JS le essa largura para a colisao */
+  background: url("imagens/cano.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 10px rgba(0, 200, 255, 0.35));
+}
+.cima {
+  top: 0;
+  transform: rotate(180deg);   /* cano de cima invertido */
+}
+.baixo {
+  bottom: 0;
+}
+
+/* ===== Moeda ===== */
+#moeda {
+  position: absolute;
+  width: 40px;
+  display: none;
+  filter: drop-shadow(0 0 8px gold) drop-shadow(0 0 16px orange);
+  animation: girar 1s ease-in-out infinite;
+}
+@keyframes girar {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(0.35); }
+}
+
+/* ===== Astronauta ===== */
+#astronauta {
+  position: absolute;
+  width: 90px;
+  left: 180px;
+  filter: drop-shadow(0 0 12px rgba(255, 140, 40, 0.6));
+  transition: transform 0.08s linear;
+  z-index: 3;
+}
+#astronauta.flutuando {
+  animation: flutuar 1.6s ease-in-out infinite;
+}
+@keyframes flutuar {
+  0%, 100% { margin-top: -10px; }
+  50%      { margin-top: 10px; }
+}
+
+/* ===== HUD ===== */
+#hud {
+  position: absolute;
+  top: 38px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 5;
+}
+.painel {
+  padding: 8px 18px;
+  font-size: 24px;
+  font-weight: bold;
+  color: gold;
+  text-shadow: 2px 2px 0 black;
+  background: rgba(10, 15, 40, 0.55);
+  border: 2px solid rgba(255, 215, 0, 0.5);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.5);
+}
+#tempo.alerta {
+  color: #ff5050;
+  border-color: #ff5050;
+  animation: batida 0.5s ease-in-out infinite;
+}
+@keyframes batida {
+  50% { transform: scale(1.12); }
+}
+
+/* ===== Aviso de nível ===== */
+#aviso {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 56px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 20px orangered, 3px 3px 0 black;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+#aviso.mostrar {
+  animation: aviso 1.6s ease-out;
+}
+@keyframes aviso {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  20%  { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  80%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -80%) scale(1); }
+}
+
+/* ===== Telas ===== */
+.tela {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(10, 15, 50, 0.7), rgba(0, 0, 15, 0.92));
+  color: white;
+  font-size: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 10;
+}
+.escondido {
+  display: none;
+}
+
+#logo { width: 450px; max-width: 80vw; filter: drop-shadow(0 0 20px rgba(255, 140, 40, 0.7)); }
+#gameover { width: 400px; max-width: 80vw; }
+#mensagem { color: gold; font-size: 28px; }
+#recorde, #recorde-inicio { color: #9fd4ff; font-size: 20px; }
+
+.pisca { animation: pisca 1.2s ease-in-out infinite; }
+@keyframes pisca {
+  50% { opacity: 0.35; }
+}
+
+#botao {
+  padding: 15px 35px;
+  font-size: 22px;
+  font-weight: bold;
+  font-family: inherit;
+  color: white;
+  background: linear-gradient(#ff7a3c, orangered);
+  border: 3px solid black;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #8a2200, 0 0 20px rgba(255, 100, 0, 0.5);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+#botao:hover {
+  background: linear-gradient(#ffb04c, orange);
+}
+#botao:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #8a2200;
+}
+
+/* ===== Faixas de teto e chão ===== */
+#jogo::before, #jogo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background: url("imagens/cano.png") repeat-x;
+  background-size: auto 100%;
+  z-index: 2;
+}
+#jogo::before {
+  top: 0;
+  border-bottom: 3px solid gold;
+  box-shadow: 0 4px 18px rgba(255, 215, 0, 0.4);
+}
+#jogo::after {
+  bottom: 0;
+  border-top: 3px solid gold;
+  box-shadow: 0 -4px 18px rgba(255, 215, 0, 0.4);
+}
